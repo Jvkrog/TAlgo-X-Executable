@@ -27,8 +27,18 @@ if (-not $Assets -or $Assets.Count -eq 0) {
   exit 1
 }
 
+# Windows PowerShell 5.1 quirk: with $ErrorActionPreference = "Stop", ANY
+# stderr output from a native command (even redirected with 2>$null) is
+# promoted to a terminating error - so "gh release view" printing its
+# expected "release not found" to stderr (when $Tag doesn't exist yet) would
+# otherwise abort this script. Temporarily relax EAP around just this call.
+$prevEAP = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 $existing = & gh release view $Tag 2>$null
-if ($LASTEXITCODE -eq 0) {
+$viewExitCode = $LASTEXITCODE
+$ErrorActionPreference = $prevEAP
+
+if ($viewExitCode -eq 0) {
   & gh release upload $Tag (Join-Path "bin" "*.exe") --clobber
 } else {
   & gh release create $Tag (Join-Path "bin" "*.exe") `

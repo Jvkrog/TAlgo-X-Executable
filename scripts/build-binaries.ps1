@@ -111,7 +111,14 @@ foreach ($entry in $Entrypoints) {
   if ($HaveSigntool) {
     # Remove the donor's code signature before injection — Node's own docs
     # say this is required on Windows or the injected binary can fail/corrupt.
+    # Relax EAP around this one call: in Windows PowerShell 5.1, any stderr
+    # output from a native command is promoted to a terminating error under
+    # $ErrorActionPreference = "Stop", even when redirected with 2>$null —
+    # and signtool can print a warning here without that being fatal.
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     & signtool.exe remove /s $outExe 2>$null
+    $ErrorActionPreference = $prevEAP
   }
 
   & npx postject $outExe NODE_SEA_BLOB "$blobFile" `
