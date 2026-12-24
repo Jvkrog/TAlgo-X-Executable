@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+access_code.txt
+
+# build output — generate with scripts/build-binaries.sh (or .ps1), publish
+# with scripts/publish-release.sh (or .ps1) as GitHub Release assets, not
+# committed here
+bin/
+
+# operator runtime state — created/edited by talgox itself (Market Status
+# screen, Roll Contract flow), not a template to ship
+contractPins.json
+marketWatchlist.json
