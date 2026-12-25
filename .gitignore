@@ -12,3 +12,9 @@ bin/
 # screen, Roll Contract flow), not a template to ship
 contractPins.json
 marketWatchlist.json
+
+# installer build output — generate with installer/prepare-stage.ps1 and
+# Inno Setup (installer/TAlgoX-Setup.iss), publish as a release asset like
+# the binaries themselves, not committed here
+installer/stage/
+installer/Output/

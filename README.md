@@ -66,6 +66,8 @@ bash scripts/publish-release.sh vX.Y.Z   # publishes as tag vX.Y.Z-linux (Linux 
 
 Works on Windows 10 and 11, in PowerShell (5.1+, the version both ship with — no need to install PowerShell 7).
 
+**No command line at all?** Download `TAlgoX-Setup.exe` from the [latest Windows release](https://github.com/Jvkrog/TAlgo-X-Executable/releases) instead — a normal installer (pick a folder, it installs, Start Menu shortcuts for the CLI and WebDash). Everything below is the manual/scripted path; skip to [Credentials and security](#credentials-and-security) if you used the installer.
+
 ```powershell
 git clone https://github.com/Jvkrog/TAlgo-X-Executable.git
 cd TAlgo-X-Executable

@@ -26,6 +26,17 @@ if (-not $Assets -or $Assets.Count -eq 0) {
   Write-Error "no .exe files found in bin\ - run build-binaries.ps1 first"
   exit 1
 }
+$AssetPaths = @((Join-Path "bin" "*.exe"))
+
+# Also publish the GUI installer, if one's been built (installer\prepare-
+# stage.ps1 + Inno Setup - see installer\TAlgoX-Setup.iss). Optional: most
+# machines publishing a release won't have Inno Setup installed, and that's
+# fine, the raw binaries still work without it.
+$InstallerExe = "installer\Output\TAlgoX-Setup.exe"
+if (Test-Path $InstallerExe) {
+  $AssetPaths += $InstallerExe
+  Write-Host "including $InstallerExe"
+}
 
 # Windows PowerShell 5.1 quirk: with $ErrorActionPreference = "Stop", ANY
 # stderr output from a native command (even redirected with 2>$null) is
@@ -39,11 +50,11 @@ $viewExitCode = $LASTEXITCODE
 $ErrorActionPreference = $prevEAP
 
 if ($viewExitCode -eq 0) {
-  & gh release upload $Tag (Join-Path "bin" "*.exe") --clobber
+  & gh release upload $Tag @AssetPaths --clobber
 } else {
-  & gh release create $Tag (Join-Path "bin" "*.exe") `
+  & gh release create $Tag @AssetPaths `
     --title $Tag `
-    --notes "Windows binaries: webdash/server, dualHedgeEngine, dualBiasHedgeEngine, gapCaptureEngine, built $(Get-Date -Format o) on $env:PROCESSOR_ARCHITECTURE Windows."
+    --notes "Windows binaries: webdash/server, dualHedgeEngine, dualBiasHedgeEngine, gapCaptureEngine, engine, scannerService, talgox, built $(Get-Date -Format o) on $env:PROCESSOR_ARCHITECTURE Windows. TAlgoX-Setup.exe (when present) is the GUI installer - everything else is the raw binaries for a manual install."
 }
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
