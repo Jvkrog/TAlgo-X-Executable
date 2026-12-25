@@ -75,4 +75,17 @@ for entry in "${ENTRYPOINTS[@]}"; do
   chmod +x "bin/$name"
   rm -f "/tmp/${name}.bundle.js" "/tmp/${name}.blob" "/tmp/${name}.sea-config.json"
 done
+
+# Also ship a plain, unmodified copy of the donor Node binary itself as
+# bin/node (NOT SEA-injected — just the real node runtime). PM2's own daemon
+# (lib/Client.js: launchDaemon) spawns itself with `which('node') ||
+# process.execPath`; inside a compiled SEA binary, process.execPath is the
+# compiled app itself, not a general-purpose node, so without a real `node`
+# resolvable on PATH, PM2 can never launch its background daemon and
+# pm2.connect() hangs forever ("Connecting to PM2..." never resolves).
+# utils/pm2Target.js (in the private TAlgo-X repo) prepends this file's
+# folder to PATH at startup so PM2's own `which('node')` check finds it.
+cp "$NODE_BIN" bin/node
+chmod +x bin/node
+
 echo "done — binaries in bin/"

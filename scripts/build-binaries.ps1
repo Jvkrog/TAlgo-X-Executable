@@ -128,5 +128,18 @@ foreach ($entry in $Entrypoints) {
   Remove-Item -Force $bundleJs, $blobFile, $configFile -ErrorAction SilentlyContinue
 }
 
+
+# Also ship a plain, unmodified copy of the donor node.exe itself as
+# bin\node.exe (NOT SEA-injected — just the real node runtime, unsigned-
+# signature-stripping doesn't apply here either). PM2's own daemon
+# (lib/Client.js: launchDaemon) spawns itself with `which('node') ||
+# process.execPath`; inside a compiled SEA binary, process.execPath is the
+# compiled app itself, not a general-purpose node, so without a real
+# node.exe resolvable on PATH, PM2 can never launch its background daemon
+# and pm2.connect() hangs forever ("Connecting to PM2..." never resolves).
+# utils\pm2Target.js (in the private TAlgo-X repo) prepends this file's
+# folder to PATH at startup so PM2's own `which('node')` check finds it.
+Copy-Item -Path "$NodeBin" -Destination "bin\node.exe" -Force
+
 Write-Host "done - binaries in bin\"
 Write-Host "Note: these .exe files are unsigned. Windows SmartScreen will warn on first run (More info -> Run anyway). Code-sign them separately if you want to avoid that."

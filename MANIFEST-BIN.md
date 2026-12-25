@@ -18,6 +18,24 @@ compiled, so none of them need it on disk.
 | `bin/engine`                   | `bin/engine.exe`               | `engine.js`                 |
 | `bin/scannerService`           | `bin/scannerService.exe`       | `scannerService.js`         |
 | `bin/talgox`                   | `bin/talgox.exe`               | `toolbox.js` (the CLI)      |
+| `bin/node`                     | `bin/node.exe`                 | *(not a TAlgo-X file — see below)* |
+
+`bin/node`/`bin/node.exe` is different from the rest of this table: it's a
+plain, unmodified copy of the official Node.js runtime used as the SEA
+"donor" to build everything else here — not a compiled TAlgo-X entrypoint,
+no bundled code, nothing proprietary (Node.js is MIT-licensed and
+freely redistributable). It ships because PM2's own background daemon
+(`node_modules/pm2/lib/Client.js`'s `launchDaemon`) spawns itself with
+`which('node') || process.execPath`; inside any of the *compiled* binaries
+above, `process.execPath` is that binary itself, not a general-purpose
+Node you can hand an arbitrary script path to run — so without a real
+`node`/`node.exe` resolvable on `PATH`, PM2 can never actually launch its
+daemon, and anything that calls `pm2.connect()` (`talgox`, `webdash`) hangs
+forever at "Connecting to PM2...". `utils/pm2Target.js` (in the private
+TAlgo-X repo) prepends `bin/`'s folder to `PATH` at startup specifically so
+PM2's own `which('node')` check finds this file. If you fetch/copy the
+binaries manually rather than via `fetch-binaries.sh`/`.ps1` or the
+installers, make sure this file comes along too, in the same `bin/` folder.
 
 `engine`, `dualHedgeEngine`, `dualBiasHedgeEngine`, `gapCaptureEngine` and
 `scannerService` are picked up automatically by `utils/pm2Target.js` — the

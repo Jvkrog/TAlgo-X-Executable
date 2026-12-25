@@ -13,6 +13,8 @@ TAlgo-X is a Node.js trading platform for strategy execution, market-data handli
 
 ## Requirements
 
+If you're using `TAlgoX-Setup.exe`/`TAlgoX-Setup.run` (see below), none of this applies — it's fully self-contained, including its own Node runtime. These are only for the manual/scripted install path:
+
 - Node.js 18 or later
 - npm
 - Git

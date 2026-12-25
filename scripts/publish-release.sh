@@ -38,7 +38,7 @@ if [ -f "$INSTALLER" ]; then
   echo "including $INSTALLER"
 fi
 
-NOTES="Linux binaries: webdash/server, dualHedgeEngine, dualBiasHedgeEngine, gapCaptureEngine, engine, scannerService, talgox, built $(date -u +%Y-%m-%dT%H:%M:%SZ) on $(uname -m) $(. /etc/os-release 2>/dev/null; echo "$PRETTY_NAME"). TAlgoX-Setup.run (when present) is the self-extracting installer — everything else is the raw binaries for a manual install."
+NOTES="Linux binaries: webdash/server, dualHedgeEngine, dualBiasHedgeEngine, gapCaptureEngine, engine, scannerService, talgox, plus a plain node runtime (needed by PM2's own daemon — see MANIFEST-BIN.md), built $(date -u +%Y-%m-%dT%H:%M:%SZ) on $(uname -m) $(. /etc/os-release 2>/dev/null; echo "$PRETTY_NAME"). TAlgoX-Setup.run (when present) is the self-extracting installer — everything else is the raw binaries for a manual install."
 
 if gh release view "$TAG" >/dev/null 2>&1; then
   gh release upload "$TAG" "${ASSETS[@]}" --clobber

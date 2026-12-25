@@ -54,7 +54,7 @@ if ($viewExitCode -eq 0) {
 } else {
   & gh release create $Tag @AssetPaths `
     --title $Tag `
-    --notes "Windows binaries: webdash/server, dualHedgeEngine, dualBiasHedgeEngine, gapCaptureEngine, engine, scannerService, talgox, built $(Get-Date -Format o) on $env:PROCESSOR_ARCHITECTURE Windows. TAlgoX-Setup.exe (when present) is the GUI installer - everything else is the raw binaries for a manual install."
+    --notes "Windows binaries: webdash/server, dualHedgeEngine, dualBiasHedgeEngine, gapCaptureEngine, engine, scannerService, talgox, plus a plain node.exe runtime (needed by PM2's own daemon - see MANIFEST-BIN.md), built $(Get-Date -Format o) on $env:PROCESSOR_ARCHITECTURE Windows. TAlgoX-Setup.exe (when present) is the GUI installer - everything else is the raw binaries for a manual install."
 }
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
