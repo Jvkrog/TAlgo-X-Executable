@@ -29,8 +29,23 @@ for f in bin/*; do
 done
 [ "${#ASSETS[@]}" -gt 0 ] || { echo "no Linux binaries found in bin/ (only .exe files?) — run scripts/build-binaries.sh first"; exit 1; }
 
-gh release create "$TAG" "${ASSETS[@]}" \
-  --title "$TAG — compiled Linux binaries" \
-  --notes "webdash/server, dualHedgeEngine, dualBiasHedgeEngine, gapCaptureEngine, built $(date -u +%Y-%m-%dT%H:%M:%SZ) on $(uname -m) $(. /etc/os-release 2>/dev/null; echo "$PRETTY_NAME")."
+# Also publish the self-extracting installer, if one's been built
+# (installer/prepare-stage.sh + installer/build-installer.sh). Optional:
+# the raw binaries still work fine without it.
+INSTALLER="installer/Output/TAlgoX-Setup.run"
+if [ -f "$INSTALLER" ]; then
+  ASSETS+=("$INSTALLER")
+  echo "including $INSTALLER"
+fi
+
+NOTES="Linux binaries: webdash/server, dualHedgeEngine, dualBiasHedgeEngine, gapCaptureEngine, engine, scannerService, talgox, built $(date -u +%Y-%m-%dT%H:%M:%SZ) on $(uname -m) $(. /etc/os-release 2>/dev/null; echo "$PRETTY_NAME"). TAlgoX-Setup.run (when present) is the self-extracting installer — everything else is the raw binaries for a manual install."
+
+if gh release view "$TAG" >/dev/null 2>&1; then
+  gh release upload "$TAG" "${ASSETS[@]}" --clobber
+else
+  gh release create "$TAG" "${ASSETS[@]}" \
+    --title "$TAG — compiled Linux binaries" \
+    --notes "$NOTES"
+fi
 
 echo "published $TAG. Fetch on any machine with: bash scripts/fetch-binaries.sh $TAG"
