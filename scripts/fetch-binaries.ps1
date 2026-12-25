@@ -28,7 +28,7 @@ Set-Location (Split-Path -Parent $PSScriptRoot)
 New-Item -ItemType Directory -Force -Path "bin" | Out-Null
 
 $Repo = "Jvkrog/TAlgo-X-Executable"
-$Names = @("server.exe", "dualHedgeEngine.exe", "dualBiasHedgeEngine.exe", "gapCaptureEngine.exe")
+$Names = @("server.exe", "dualHedgeEngine.exe", "dualBiasHedgeEngine.exe", "gapCaptureEngine.exe", "engine.exe", "scannerService.exe", "talgox.exe")
 
 if ($Tag -ne "") {
   if ($Tag -notlike "*-win") { $Tag = "$Tag-win" }

@@ -23,7 +23,7 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$HERE"
 TAG="${1:-}"
 REPO="Jvkrog/TAlgo-X-Executable"
-NAMES=(server dualHedgeEngine dualBiasHedgeEngine gapCaptureEngine)
+NAMES=(server dualHedgeEngine dualBiasHedgeEngine gapCaptureEngine engine scannerService talgox)
 mkdir -p bin
 
 if [ -n "$TAG" ]; then
