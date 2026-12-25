@@ -27,6 +27,8 @@ Linux and Windows binaries are published as **separate** [GitHub Releases](https
 
 ### Linux
 
+**No command line at all?** Download `TAlgoX-Setup.run` from the [latest Linux release](https://github.com/Jvkrog/TAlgo-X-Executable/releases) instead, make it executable (`chmod +x TAlgoX-Setup.run`), and run it (`./TAlgoX-Setup.run`) — a normal self-extracting installer (pick a folder, it installs, symlinks `talgox`/`webdash` into `~/.local/bin`). Everything below is the manual/scripted path; skip to [Credentials and security](#credentials-and-security) if you used the installer.
+
 ```bash
 git clone https://github.com/Jvkrog/TAlgo-X-Executable.git
 cd TAlgo-X-Executable
@@ -61,6 +63,15 @@ bash scripts/publish-release.sh vX.Y.Z   # publishes as tag vX.Y.Z-linux (Linux 
 ```
 
 `NODE_BIN` must point at an official [nodejs.org](https://nodejs.org/dist/) Node build (not a distro/apt package — see the script's own comments) matching the target machine's CPU architecture; an official build's own binary is portable across Linux distros/glibc versions on that architecture, so the OS doesn't need to match exactly. `NODE_BIN` is used both to generate the SEA blob and as the donor binary injected with it — those two must be the exact same binary, or the resulting executable crashes instantly with no output.
+
+**Building `TAlgoX-Setup.run` yourself** — also a maintainer step, run after `build-binaries.sh` above:
+
+```bash
+./installer/prepare-stage.sh    # assembles installer/stage/ from bin/, node_modules/, etc.
+./installer/build-installer.sh  # packages it into installer/Output/TAlgoX-Setup.run
+```
+
+`publish-release.sh` picks it up automatically if present.
 
 ### Windows
 
