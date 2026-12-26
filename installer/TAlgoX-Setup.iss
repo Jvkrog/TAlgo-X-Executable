@@ -62,9 +62,10 @@ Source: "stage\logs.js"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\TAlgo-X CLI (talgox)"; Filename: "{app}\bin\talgox.exe"; WorkingDir: "{app}"
-Name: "{group}\TAlgo-X WebDash"; Filename: "{app}\bin\server.exe"; WorkingDir: "{app}"
+Name: "{group}\TAlgo-X WebDash (webdash)"; Filename: "{app}\bin\server.exe"; WorkingDir: "{app}"
 Name: "{group}\Uninstall TAlgo-X"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\TAlgo-X CLI (talgox)"; Filename: "{app}\bin\talgox.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autodesktop}\TAlgo-X WebDash (webdash)"; Filename: "{app}\bin\server.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\bin\talgox.exe"; Description: "Launch TAlgo-X CLI now"; WorkingDir: "{app}"; Flags: postinstall skipifsilent nowait
