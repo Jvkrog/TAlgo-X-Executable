@@ -113,3 +113,16 @@ plain source repo (they live in a separate, more-restricted private repo,
 synced in only for maintainers who have access) — those features report
 "Under development" rather than running, here or in a plain source
 checkout without them.
+
+One deliberate, narrow exception: `indicators/rangeBars.js` ships here as
+plain `.js`, unlike the rest of `indicators/` (which is compiled into
+`bin/server` like everything else). WebDash's `/rangeBars.js` route reads
+this one file fresh off disk on every request and sends its *source* to
+the browser as-is (`webdash/server.js`'s `app.get("/rangeBars.js", ...)`)
+— range-bar charting runs client-side, in the user's own browser, so this
+was always effectively public the moment anyone loads the chart panel,
+compiled distribution or not. Dropping the whole `indicators/` folder
+earlier broke this route (`ENOENT: ... indicators/rangeBars.js`) since it's
+read dynamically rather than `require()`'d, so esbuild never bundles it in
+— if you ever see that same ENOENT pattern for some other file, it means
+something else reads it the same way and needs the same treatment.
