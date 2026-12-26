@@ -42,4 +42,11 @@ Copy-Item -Path "logs.js" -Destination $Stage -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $Stage "webdash\public") | Out-Null
 Copy-Item -Path "webdash\public\*" -Destination (Join-Path $Stage "webdash\public") -Recurse -Force
 
+# indicators/rangeBars.js - the one file webdash/server.js reads fresh off
+# disk and sends straight to the browser (range-bar charting runs client-
+# side), rather than require()'ing it - so it needs to exist as a loose
+# file here too, unlike the rest of indicators/ (compiled into bin/server).
+New-Item -ItemType Directory -Force -Path (Join-Path $Stage "indicators") | Out-Null
+Copy-Item -Path "indicators\rangeBars.js" -Destination (Join-Path $Stage "indicators") -Force
+
 Write-Host "staged in installer\stage\ - now compile installer\TAlgoX-Setup.iss with Inno Setup (iscc.exe)."

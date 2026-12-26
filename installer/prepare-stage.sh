@@ -42,4 +42,11 @@ cp logs.js "$STAGE/"
 mkdir -p "$STAGE/webdash/public"
 cp -r webdash/public/* "$STAGE/webdash/public/"
 
+# indicators/rangeBars.js - the one file webdash/server.js reads fresh off
+# disk and sends straight to the browser (range-bar charting runs client-
+# side), rather than require()'ing it - so it needs to exist as a loose
+# file here too, unlike the rest of indicators/ (compiled into bin/server).
+mkdir -p "$STAGE/indicators"
+cp indicators/rangeBars.js "$STAGE/indicators/"
+
 echo "staged in installer/stage/ — now run ./installer/build-installer.sh"

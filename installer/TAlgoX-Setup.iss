@@ -59,6 +59,7 @@ Source: "stage\webdash\public\*"; DestDir: "{app}\webdash\public"; Flags: ignore
 Source: "stage\package.json"; DestDir: "{app}"; Flags: ignoreversion
 Source: "stage\ecosystem.config.js"; DestDir: "{app}"; Flags: ignoreversion
 Source: "stage\logs.js"; DestDir: "{app}"; Flags: ignoreversion
+Source: "stage\indicators\*"; DestDir: "{app}\indicators"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\TAlgo-X CLI (talgox)"; Filename: "{app}\bin\talgox.exe"; WorkingDir: "{app}"
